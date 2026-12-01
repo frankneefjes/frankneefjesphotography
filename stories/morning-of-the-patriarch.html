@@ -17,12 +17,70 @@
 
   <main class="story-gallery">
     <img src="../images/boy-church-instagram.jpg" alt="Boy in church">
-<img src="../images/man-praying-insta.jpg" alt="Man praying">
-<img src="../images/oil-lamp-insta.jpg" alt="Oil lamp">
-<img src="../images/red-church-instagram.jpg" alt="Woman with red headscarf">
-<img src="../images/white-rose-instagram.jpg" alt="White rose">
-<img src="../images/woman-icon-insta.jpg" alt="Woman praying before icon">
+    <img src="../images/man-praying-insta.jpg" alt="Man praying">
+    <img src="../images/oil-lamp-insta.jpg" alt="Oil lamp">
+    <img src="../images/red-church-instagram.jpg" alt="Woman with red headscarf">
+    <img src="../images/white-rose-instagram.jpg" alt="White rose">
+    <img src="../images/woman-icon-insta.jpg" alt="Woman praying before icon">
   </main>
+
+  <aside class="story-audio" aria-label="Audio player">
+    <button class="story-audio-button" type="button" aria-label="Play audio">
+      <span class="story-audio-icon" aria-hidden="true">▶</span>
+      <span class="story-audio-label">Tik om geluid te starten</span>
+    </button>
+    <div class="story-audio-progress" aria-hidden="true">
+      <span class="story-audio-progress-bar"></span>
+    </div>
+    <audio class="story-audio-file" preload="metadata">
+      <source src="../audio/morning-of-the-patriarch.mp3" type="audio/mpeg">
+    </audio>
+  </aside>
+
+  <script>
+    const audio = document.querySelector(".story-audio-file");
+    const player = document.querySelector(".story-audio");
+    const button = document.querySelector(".story-audio-button");
+    const icon = document.querySelector(".story-audio-icon");
+    const label = document.querySelector(".story-audio-label");
+    const progress = document.querySelector(".story-audio-progress-bar");
+
+    button.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+        } catch (error) {
+          label.textContent = "Geluid kon niet worden gestart";
+        }
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", () => {
+      player.classList.add("is-playing");
+      icon.textContent = "Ⅱ";
+      label.textContent = "Geluid speelt";
+      button.setAttribute("aria-label", "Pause audio");
+    });
+
+    audio.addEventListener("pause", () => {
+      player.classList.remove("is-playing");
+      icon.textContent = "▶";
+      label.textContent = audio.currentTime ? "Verdergaan" : "Tik om geluid te starten";
+      button.setAttribute("aria-label", "Play audio");
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      const percentage = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      progress.style.width = `${percentage}%`;
+    });
+
+    audio.addEventListener("ended", () => {
+      progress.style.width = "0%";
+      label.textContent = "Opnieuw afspelen";
+    });
+  </script>
 
 </body>
 </html>
