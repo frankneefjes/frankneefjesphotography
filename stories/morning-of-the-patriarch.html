@@ -27,7 +27,7 @@
   <aside class="story-audio" aria-label="Audio player">
     <button class="story-audio-button" type="button" aria-label="Play audio">
       <span class="story-audio-icon" aria-hidden="true">▶</span>
-      <span class="story-audio-label">Tik om geluid te starten</span>
+      <span class="story-audio-label">Tap to start audio</span>
     </button>
     <div class="story-audio-progress" aria-hidden="true">
       <span class="story-audio-progress-bar"></span>
@@ -50,7 +50,7 @@
         try {
           await audio.play();
         } catch (error) {
-          label.textContent = "Geluid kon niet worden gestart";
+          label.textContent = "Unable to play audio";
         }
       } else {
         audio.pause();
@@ -60,14 +60,14 @@
     audio.addEventListener("play", () => {
       player.classList.add("is-playing");
       icon.textContent = "Ⅱ";
-      label.textContent = "Geluid speelt";
+      label.textContent = "Audio playing";
       button.setAttribute("aria-label", "Pause audio");
     });
 
     audio.addEventListener("pause", () => {
       player.classList.remove("is-playing");
       icon.textContent = "▶";
-      label.textContent = audio.currentTime ? "Verdergaan" : "Tik om geluid te starten";
+      label.textContent = audio.currentTime ? "Resume audio" : "Tap to start audio";
       button.setAttribute("aria-label", "Play audio");
     });
 
@@ -78,7 +78,7 @@
 
     audio.addEventListener("ended", () => {
       progress.style.width = "0%";
-      label.textContent = "Opnieuw afspelen";
+      label.textContent = "Play again";
     });
   </script>
 
