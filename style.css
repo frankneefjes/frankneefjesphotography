@@ -654,6 +654,27 @@ footer{
   font-size: 1rem;
 }
 
+.story-chapter {
+  max-width: 1100px;
+  margin: 46px auto 28px;
+  color: #ddd;
+}
+
+.story-chapter h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.story-chapter p {
+  max-width: 1100px;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
 .story-gallery img {
   width: 100%;
   display: block;
@@ -1107,6 +1128,22 @@ footer{
   .story-text .story-location {
     margin-bottom: 12px;
     font-size: 0.9rem;
+  }
+
+  .story-chapter {
+    max-width: 100%;
+    margin: 32px 0 20px;
+  }
+
+  .story-chapter h2 {
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+  }
+
+  .story-chapter p {
+    max-width: 100%;
+    font-size: 0.78rem;
+    line-height: 1.45;
   }
 
   .story-gallery img {
