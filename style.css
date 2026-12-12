@@ -632,6 +632,28 @@ footer{
   padding: 0 24px 90px;
 }
 
+.story-text {
+  max-width: 1100px;
+  margin: 24px auto 28px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #ddd;
+}
+
+.story-text p {
+  margin: 0 0 12px;
+}
+
+.story-text p:last-child {
+  margin-bottom: 0;
+}
+
+.story-text .story-location {
+  margin-bottom: 16px;
+  color: #fff;
+  font-size: 1rem;
+}
+
 .story-gallery img {
   width: 100%;
   display: block;
@@ -1069,6 +1091,22 @@ footer{
     max-width: 100%;
     padding: 16px 16px 40px;
     margin: 0;
+  }
+
+  .story-text {
+    max-width: 100%;
+    margin: 8px 0 20px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .story-text p {
+    margin-bottom: 10px;
+  }
+
+  .story-text .story-location {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
   }
 
   .story-gallery img {
