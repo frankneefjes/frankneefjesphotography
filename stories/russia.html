@@ -33,10 +33,67 @@
       <p>It had happened exactly 20 years earlier, yet the images I had seen on television were still vivid in my mind.</p>
       <p>By then, darkness had fallen, and I was alone inside the school's gymnasium. The bullet holes in the walls, the opening left by the explosion through which children had tried to escape, the burnt wall bars, the photographs on the walls of the many innocent victims, so many young lives that should have had a future.</p>
       <p>I was deeply moved...</p>
+      <aside class="story-audio story-audio-inline" aria-label="Audio player">
+        <button class="story-audio-button" type="button" aria-label="Play audio">
+          <span class="story-audio-icon" aria-hidden="true">▶</span>
+          <span class="story-audio-label">Tap to start audio</span>
+        </button>
+        <div class="story-audio-progress" aria-hidden="true">
+          <span class="story-audio-progress-bar"></span>
+        </div>
+        <audio class="story-audio-file" preload="metadata">
+          <source src="russia/Naamloos.m4a" type="audio/mp4">
+        </audio>
+      </aside>
     </article>
     <img src="russia/10-beslan.jpg" alt="Beslan">
     <img src="russia/11-mascha-kul-sharif-kazan.jpg" alt="Mascha, Kul Sharif Mosque, Kazan">
   </main>
+
+  <script>
+    const audio = document.querySelector(".story-audio-file");
+    const player = document.querySelector(".story-audio");
+    const button = document.querySelector(".story-audio-button");
+    const icon = document.querySelector(".story-audio-icon");
+    const label = document.querySelector(".story-audio-label");
+    const progress = document.querySelector(".story-audio-progress-bar");
+
+    button.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+        } catch (error) {
+          label.textContent = "Unable to play audio";
+        }
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", () => {
+      player.classList.add("is-playing");
+      icon.textContent = "Ⅱ";
+      label.textContent = "Audio playing";
+      button.setAttribute("aria-label", "Pause audio");
+    });
+
+    audio.addEventListener("pause", () => {
+      player.classList.remove("is-playing");
+      icon.textContent = "▶";
+      label.textContent = audio.currentTime ? "Resume audio" : "Tap to start audio";
+      button.setAttribute("aria-label", "Play audio");
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      const percentage = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      progress.style.width = `${percentage}%`;
+    });
+
+    audio.addEventListener("ended", () => {
+      progress.style.width = "0%";
+      label.textContent = "Play again";
+    });
+  </script>
 
 </body>
 </html>

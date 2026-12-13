@@ -729,6 +729,12 @@ footer{
   backdrop-filter: blur(10px);
 }
 
+.story-audio-inline {
+  position: static;
+  margin: 12px auto 0;
+  transform: none;
+}
+
 .story-audio-button {
   display: flex;
   align-items: center;
