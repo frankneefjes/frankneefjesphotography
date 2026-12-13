@@ -787,6 +787,14 @@ footer{
     max-height: 125svh;
   }
 
+  .story-page .story-audio-inline {
+    position: static;
+    inset: auto;
+    width: 100%;
+    margin: 12px 0 0;
+    transform: none;
+  }
+
   .story-audio {
     bottom: calc(12px + env(safe-area-inset-bottom));
   }
